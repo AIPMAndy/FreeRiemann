@@ -1,0 +1,21 @@
+{
+  "data_status": "synthetic / 模拟数据，非真实平台或经营记录",
+  "candidate": {"id":"candidate-01","name":"如何榨干 AI 工具","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-30","horizon":48,"views":50000},
+  "history":[
+    {"id":"h01","name":"模拟内容 01","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-01","horizon":48,"views":800},
+    {"id":"h02","name":"模拟内容 02","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-02","horizon":48,"views":1200},
+    {"id":"h03","name":"模拟内容 03","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-03","horizon":48,"views":900},
+    {"id":"h04","name":"模拟内容 04","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-04","horizon":48,"views":1500},
+    {"id":"h05","name":"模拟内容 05","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-05","horizon":48,"views":1000},
+    {"id":"h06","name":"模拟内容 06","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-06","horizon":48,"views":2000},
+    {"id":"h07","name":"模拟内容 07","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-07","horizon":48,"views":700},
+    {"id":"h08","name":"模拟内容 08","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-08","horizon":48,"views":1100},
+    {"id":"h09","name":"模拟内容 09","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-09","horizon":48,"views":1300},
+    {"id":"h10","name":"模拟内容 10","cohort":"Threads|AI教程|中文|低粉|图文","date":"2026-11-10","horizon":48,"views":950}
+  ],
+  "opportunities":[
+    {"name":"开源教程 → AI 咨询","p":0.5,"sales":5,"price":400,"variable":100,"cash":100,"hours":3,"wage":100},
+    {"name":"求职攻略 → 陪跑服务","p":0.3,"sales":2,"price":4500,"variable":1800,"cash":200,"hours":5,"wage":100},
+    {"name":"AI 社群内容 → 年度会员","p":0.4,"sales":10,"price":400,"variable":120,"cash":150,"hours":8,"wage":100}
+  ]
+}

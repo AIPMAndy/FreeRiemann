@@ -1,0 +1,12 @@
+const assert=require('node:assert/strict');const test=require('node:test');const E=require('../src/engine.js');const d=require('../data/demo.json');
+test('median odd and even',()=>{assert.equal(E.median([9,1,3]),3);assert.equal(E.median([4,2]),3)});
+test('demo is positive anomaly',()=>{const a=E.anomaly(d.candidate,d.history);assert.equal(a.n,10);assert.equal(a.flag,'positive');assert.ok(a.ratio>40)});
+test('filters future, other cohort and horizon',()=>{const a=E.anomaly(d.candidate,[...d.history,{...d.history[0],id:'future',date:'2026-12-01',views:1e9},{...d.history[0],id:'other',cohort:'X'},{...d.history[0],id:'window',horizon:24}]);assert.equal(a.n,10)});
+test('small baseline not scored',()=>assert.equal(E.anomaly(d.candidate,d.history.slice(0,7)).status,'insufficient'));
+test('identical zero baseline finite',()=>{const a=E.anomaly({...d.candidate,views:0},d.history.map(h=>({...h,views:0})));assert.equal(a.z,0);assert.equal(a.ratio,1);assert.equal(a.floorUsed,true)});
+test('duplicate/self contamination rejected',()=>{assert.throws(()=>E.anomaly(d.candidate,[...d.history,d.history[0]]));assert.throws(()=>E.anomaly(d.candidate,[d.candidate]))});
+test('invalid date, negative and numeric strings rejected',()=>{assert.throws(()=>E.anomaly({...d.candidate,date:'2026-02-30'},d.history));assert.throws(()=>E.anomaly({...d.candidate,views:-1},d.history));assert.throws(()=>E.anomaly({...d.candidate,views:'5'},d.history))});
+test('known economics',()=>{const r=E.economics(d.opportunities[0]);assert.equal(r.expected,350);assert.equal(r.fixed,400);assert.equal(r.contribution,1500);assert.equal(r.maxLoss,-400);assert.ok(Math.abs(r.breakEven-4/15)<1e-10)});
+test('downside and negative margin',()=>{let r=E.economics({...d.opportunities[0],price:50});assert.equal(r.breakEven,null);assert.ok(r.low<=r.high);assert.equal(r.maxLoss,-650)});
+test('economic invalid inputs',()=>{assert.throws(()=>E.economics({...d.opportunities[0],p:1.1}));assert.throws(()=>E.economics({...d.opportunities[0],hours:0}));assert.throws(()=>E.economics({...d.opportunities[0],sales:1.5}))});
+test('ranking uses net expected value per hour',()=>{const r=E.rank(d.opportunities);assert.ok(r.every((x,i)=>i===0||r[i-1].result.perHour>=x.result.perHour))});
