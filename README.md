@@ -4,7 +4,7 @@
 
 **版本：v0.1.0 · MIT · 本地运行 · 无需 API Key**
 
-由 AI 酋长 Andy 发起的开源研究方向：[星觉科技](https://metaver.vip/) · [知识库](https://kb.metaver.vip/) · [GitHub](https://github.com/AIPMAndy)。
+由 AI 酋长 Andy 发起的开源研究方向：[个人官网](https://metaver.vip/) · [公司官网](https://www.a6no1.cn/) · [知识库](https://kb.metaver.vip/) · [GitHub](https://github.com/AIPMAndy)。微信 `AIPMAndy` · [咨询与服务](https://metaver.vip/services)。
 
 ## 1. 为什么做 FreeRiemann？
 
@@ -12,18 +12,20 @@
 
 ## 2. 立即运行
 
-1. 下载仓库，双击根目录 `index.html`；不需要服务器，不需要安装依赖。
+1. [下载或克隆仓库](https://github.com/AIPMAndy/FreeRiemann)，双击根目录 [`index.html`](index.html)；不需要服务器，不需要安装依赖。
 2. 网页展示 10 条同类历史样本和 3 个机会的**模拟数据**。改写输入或导入你自己的 JSON。
 3. 按照 `docs/EXPERIMENTS.md` 设计实验，并下载 CSV 台账持续记录。没有真实数据时不要把演示结果当成实证。
 
 开发者可运行（Node.js ≥ 18，重新构建需 Python ≥ 3.9）：
 
 ```sh
+git clone https://github.com/AIPMAndy/FreeRiemann.git
+cd FreeRiemann
 node --test tests/engine.test.js
 python3 src/build.py
 ```
 
-网页自包含，`src/build.py` 只读取本地源文件并生成 `index.html`。发布网站可将仓库根目录设为 GitHub Pages 的构建来源（Settings → Pages → Deploy from a branch → main / root）。需要仓库写权限，本站不包含自动抓取、服务器或真实经营数据库。
+网页自包含，`src/build.py` 只读取本地源文件并生成 `index.html`。发布网站可将仓库根目录设为 GitHub Pages 的构建来源（Settings → Pages → Deploy from a branch → main / root）。需要仓库写权限；截至 2026-11-30，仓库元数据未启用 Pages，暂以本地体验为准。本站不包含自动抓取、服务器或真实经营数据库；远端 CI 和浏览器视觉/交互须独立核验。
 
 ## 3. 工具与研究文档
 
@@ -52,4 +54,6 @@ python3 src/build.py
 
 提交新的案例应包含来源、观察窗口、对照组、完整样本口径、成本和复现步骤。真实经营数据脱敏，未经同意不得公开客户或个人信息。欢迎负结果、反例、算法改进与测试。严禁伪造经营数据或宣称收益保证。
 
-**许可：** MIT。研究与商业实验工具，不是投资建议、数学证明或赚钱保证。
+贡献流程见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+
+**许可：** [MIT](LICENSE)。研究与商业实验工具，不是投资建议、数学证明或赚钱保证。
